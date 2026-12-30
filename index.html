@@ -255,7 +255,7 @@ const cidSave=()=>{try{if(CID)localStorage.setItem(CK,JSON.stringify(CID));else 
 const rpc=(f,b,ka)=>fetch(SB+'/rest/v1/rpc/'+f,{method:'POST',keepalive:!!ka,headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(r.status));
 let cT=0,cBusy=0,cSt='';
 async function cloudPush(ka){if(!CLOUD||!CID||!S.on||cBusy)return;cBusy=1;try{const c=await toCode();if(c!==CID.last){const r=await rpc('shop_save',{p_nick:CID.n,p_pin:CID.p,p_data:c},ka&&c.length<50000);if(r==='ok'||r==='new'){CID.last=c;CID.at=Date.now();cidSave();cSt=''}else cSt=r}}catch(e){cSt='net'}cBusy=0}
-const cloudSoon=()=>{if(!CLOUD||!CID||cT)return;cT=setTimeout(()=>{cT=0;cloudPush()},20000)};
+const cloudSoon=()=>{if(!CLOUD||!CID||cT)return;cT=setTimeout(()=>{cT=0;cloudPush()},60000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush(1)});addEventListener('pagehide',()=>cloudPush(1));
 let idbT=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudSoon();if(S.on){clearTimeout(idbT);idbT=setTimeout(()=>{try{IDB.set(JSON.stringify(S))}catch(e){}},1500)}};
 const spare=()=>{try{if(S.on)localStorage.setItem(KEY+'-b',JSON.stringify(S))}catch(e){}};
@@ -355,9 +355,9 @@ function noteSheet(){sheet('알려 드려요',()=>`<div class="art"><h3>돈 칸�
 /* 예전 백업 알림은 이사 안내로 바뀌어서 더는 뜨지 않는다 */setInterval(()=>{try{if(1||CLOUD||NOTUT||typeof S==='undefined'||!S.on||S.nt1||S.sold<1||!RDY||cur||AWAY||SHOW||!$('intro').hidden||!tutCore())return;S.nt1=1;save();noteSheet()}catch(e){}},2500);
 addEventListener('click',e=>{if(e.target&&e.target.id==='tskip'){if(TUT){S.tq['x'+TUT]=1;S.gAt=S.abs;save()}const o=document.getElementById('spot');if(o)o.remove();return}const o=document.getElementById('spot');if(!o||!TUT)return;const t=TU.find(q=>q[0]===TUT),sel=t&&tutTxt(t[1]),b=sel&&(Array.isArray(sel)?e.target===cv:e.target.closest&&e.target.closest(sel));if(!b)return;if(t[6]){S.tq[t[0]]=1;ui.tb=t;save()}o.remove()},true);
 /* 새 버전이 올라오면 저절로 새로고침한다: 1분마다(그리고 화면으로 돌아올 때) 올라와 있는 게임의 번호를 읽어, 지금 것과 다르면 저장하고 다시 연다 */
-const BUILD='b261230222532';
-const verCheck=()=>{if(window.FILES||!navigator.onLine)return;fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='(b\d+)'/);if(!m||m[1]<=BUILD)return;let k='';try{k=sessionStorage.getItem('onot-rl')||''}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('onot-rl',m[1])}catch(e){}try{if(S.on)save();toast('새 버전이 올라와서 화면을 새로 열게요')}catch(e){}setTimeout(()=>location.reload(),1400)}).catch(()=>{})};
-if(!window.FILES){setInterval(verCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()})}
+const BUILD='b261230231103';
+const verCheck=()=>{if(window.FILES||!navigator.onLine)return;fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/(b\d{12})/);if(!m||m[1]<=BUILD)return;let k='';try{k=sessionStorage.getItem('onot-rl')||''}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('onot-rl',m[1])}catch(e){}try{if(S.on)save();toast('새 버전이 올라와서 화면을 새로 열게요')}catch(e){}setTimeout(()=>location.reload(),1400)}).catch(()=>{})};
+if(!window.FILES){let vLast=0;const vc=()=>{if(Date.now()-vLast<240000)return;vLast=Date.now();verCheck()};setInterval(vc,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)vc()})}
 /* 처음 켤 때 받는 큰 그림들. 받다가 끊기면 두 번 더 받아 보고, 몇 장 받았는지 세어 시작 화면에 알려 준다 */
 let RDY=0,LDN=0;const LDS=[['mann','mann3.webp'],['cust','cust.webp'],['ava','avab.webp'],['desk','counter.webp'],['prop','prop.webp'],['ava3','avac.webp'],['ava4','ava4.webp'],['ava7','ava7.webp'],['face','face.webp'],['hairb','hairk.webp'],['arch','arch.webp']];
 const ldTxt=()=>RDY?'가게 시작하기':`가게 문을 여는 중이에요… ${Math.round(LDN/LDS.length*100)}%`,ldShow=()=>{const b=document.getElementById('start'),w=document.getElementById('wait');if(b){b.disabled=!RDY;b.textContent=ldTxt()}if(w)w.textContent=ldTxt()};
