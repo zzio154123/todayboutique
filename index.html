@@ -6,9 +6,9 @@
 <meta name="claude:search" content="옷을 만들어 마네킹에 코디하고 손님에게 파는 옷가게 경영 게임. 매거진 힌트로 이달의 유행을 추리하고, 재료를 사서 도안대로 옷을 만들고, 헤어와 신발로 꾸며 판다. 벽지와 가구로 가게를, 레벨이 오르면 주인공도 꾸민다. 분홍 벽지의 입체 가게와 인형 같은 캐릭터가 나오는 휴대폰용 패션 타이쿤.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<link rel="manifest" href="manifest3.webmanifest">
-<link rel="icon" href="icon2-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon2.png">
+<link rel="manifest" href="manifest4.webmanifest">
+<link rel="icon" href="icon4-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon4.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="부티크키우기">
@@ -351,7 +351,7 @@ function noteSheet(){sheet('알려 드려요',()=>`<div class="art"><h3>돈 칸�
 /* 예전 백업 알림은 이사 안내로 바뀌어서 더는 뜨지 않는다 */setInterval(()=>{try{if(1||CLOUD||NOTUT||typeof S==='undefined'||!S.on||S.nt1||S.sold<1||!RDY||cur||AWAY||SHOW||!$('intro').hidden||!tutCore())return;S.nt1=1;save();noteSheet()}catch(e){}},2500);
 addEventListener('click',e=>{if(e.target&&e.target.id==='tskip'){if(TUT){S.tq['x'+TUT]=1;S.gAt=S.abs;save()}const o=document.getElementById('spot');if(o)o.remove();return}const o=document.getElementById('spot');if(!o||!TUT)return;const t=TU.find(q=>q[0]===TUT),sel=t&&tutTxt(t[1]),b=sel&&(Array.isArray(sel)?e.target===cv:e.target.closest&&e.target.closest(sel));if(!b)return;if(t[6]){S.tq[t[0]]=1;ui.tb=t;save()}o.remove()},true);
 /* 새 버전이 올라오면 저절로 새로고침한다: 1분마다(그리고 화면으로 돌아올 때) 올라와 있는 게임의 번호를 읽어, 지금 것과 다르면 저장하고 다시 연다 */
-const BUILD='b261230211818';
+const BUILD='b261230211916';
 const verCheck=()=>{if(window.FILES||!navigator.onLine)return;fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='(b\d+)'/);if(!m||m[1]<=BUILD)return;let k='';try{k=sessionStorage.getItem('onot-rl')||''}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('onot-rl',m[1])}catch(e){}try{if(S.on)save();toast('새 버전이 올라와서 화면을 새로 열게요')}catch(e){}setTimeout(()=>location.reload(),1400)}).catch(()=>{})};
 if(!window.FILES){setInterval(verCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()})}
 /* 처음 켤 때 받는 큰 그림들. 받다가 끊기면 두 번 더 받아 보고, 몇 장 받았는지 세어 시작 화면에 알려 준다 */
